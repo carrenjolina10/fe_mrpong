@@ -1,0 +1,46 @@
+
+:root {
+    /* Primary Colors */
+    --primary: #FF9418;
+    --primary-dark: #E47A00;
+    --primary-light: #FFE0B8;
+    --primary-hover: #F08308;
+
+    /* Secondary Colors */
+    --secondary: #FFB51B;
+    --secondary-dark: #E99A00;
+    --secondary-light: #FFF0C9;
+
+    /* Tertiary Colors */
+    --tertiary1: #0046FF;
+    --tertiary2: #F52D26;
+
+    /* Background */
+    --background1: #F4F4F4;
+    --background2: #FAFAFA;
+    --background3: #FFFFFF;
+    --surface: #F5F5F5;
+    --card: #FFFFFF;
+
+    /* Text */
+    --text-primary: #122142;
+    --text-secondary: #6A7384;
+    --text-tertiary: #9CA3AF;
+    --text-white: #FFFFFF;
+
+    /* Status */
+    --success: #28A745;
+    --danger: #DC3545;
+    --warning: #FFC107;
+    --info: #0046FF;
+
+    /* Border & UI */
+    --border: #E2E5EA;
+    --disabled: #D1D5DB;
+    --link: #0046FF;
+    --focus: #FFB51B;
+    --overlay: rgba(18, 33, 66, 0.5);
+
+    /* Decorations */
+    --shadow: #FFCD93;
+}
