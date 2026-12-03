@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose Your Hand Preference · Mr. Pong</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="components/color.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="hand-page">
+
+<span class="h-deco a"></span><span class="h-deco b"></span><span class="h-deco c"></span><span class="h-deco d"></span>
+<span class="h-lines t"></span><span class="h-lines l"></span>
+
+<main class="hand">
+    <ol class="steps" aria-label="Registration progress">
+        <li class="done"><i>✓</i>Account</li>
+        <li class="now" aria-current="step"><i>2</i>Hand preference</li>
+    </ol>
+
+    <img class="hand-logo" src="components/img/mrpong_handpref.png" alt="Mr. Pong" width="230" height="230">
+    <h1>Choose Your Hand Preference</h1>
+    <p class="hand-sub">Tell us which hand you use more often for playing tennis table</p>
+
+    <form id="handForm" novalidate>
+        <fieldset class="choices">
+            <legend class="sr">Hand preference</legend>
+            <label class="choice">
+                <input type="radio" name="hand" value="left">
+                <span class="pic"><img src="components/img/mrpong_handpref_left.png" alt="Left hand holding a paddle" draggable="false"></span>
+                <span class="name">Left Hand</span>
+                <span class="dot" aria-hidden="true"></span>
+            </label>
+            <label class="choice">
+                <input type="radio" name="hand" value="right">
+                <span class="pic"><img src="components/img/mrpong_handpref_right.png" alt="Right hand holding a paddle" draggable="false"></span>
+                <span class="name">Right Hand</span>
+                <span class="dot" aria-hidden="true"></span>
+            </label>
+        </fieldset>
+        <p class="hand-err" id="handErr" role="alert">Pick the hand you play with to continue.</p>
+        <button type="submit" class="btn" id="completeBtn">Complete Registration</button>
+    </form>
+
+    <p class="hand-foot">Let’s play together with Mr. Pong!</p>
+</main>
+
+<script src="assets/hand_preference.js"></script>
+</body>
+</html>

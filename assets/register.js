@@ -70,7 +70,11 @@
         var b = $('submit');
         b.classList.add('loading');
         /* TODO: ganti setTimeout ini dengan request ke backend, mis. fetch('/api/register', {...}) */
-        setTimeout(function () { b.classList.remove('loading'); b.classList.add('done'); b.textContent = 'Account created'; }, 1200);
+        sessionStorage.setItem('mrpong_signup', JSON.stringify({ name: $('name').value.trim(), email: $('email').value.trim() }));
+        setTimeout(function () {
+            b.classList.remove('loading'); b.classList.add('done'); b.textContent = 'Account created';
+            setTimeout(function () { location.href = 'hand_preference.html'; }, 700);
+        }, 1200);
     });
 
     /* Terms & Conditions modal */

@@ -219,3 +219,80 @@ body.register-page { caret-color: var(--primary); }
 
 @media (max-width: 960px) { .register-page .copy h2 { font-size: 2.5rem; } .register-page .brand::after { opacity: .6; } }
 @media (max-width: 560px) { .register-page .copy h2 { font-size: 2rem; } .register-page .control input { height: 54px; } .register-page .disc::after { inset: -10px; } }
+
+/* tombol (salinan gaya .btn untuk halaman hand preference) */
+.hand-page .btn { position: relative; width: 100%; height: 54px; margin-top: 18px; border: 0; border-radius: 14px; cursor: pointer; font-weight: 700; font-size: 1rem; color: var(--text-white); background: var(--primary);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 10px 24px color-mix(in srgb, var(--shadow) 85%, transparent); transition: background .15s, translate .15s, box-shadow .15s; }
+.hand-page .btn:hover { background: var(--primary-hover); translate: 0 -1px; }
+.hand-page .btn:active { background: var(--primary-dark); translate: 0 0; box-shadow: 0 4px 10px var(--shadow); }
+.hand-page .btn.loading { pointer-events: none; color: transparent; }
+.hand-page .btn.loading::after { content: ""; position: absolute; inset: 0; margin: auto; width: 22px; height: 22px; border: 3px solid rgba(255, 255, 255, .4); border-top-color: var(--text-white); border-radius: 50%; animation: reg-spin .7s linear infinite; }
+.hand-page .btn.done { background: var(--success); pointer-events: none; box-shadow: 0 10px 24px color-mix(in srgb, var(--success) 30%, transparent); }
+.hand-page .btn, .hand-page .btn:hover, .hand-page .btn:active { background-image: linear-gradient(180deg, rgba(255, 255, 255, .28), rgba(255, 255, 255, 0) 55%); }
+.hand-page .btn { height: 56px; border-radius: 16px; overflow: hidden; letter-spacing: .01em;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), inset 0 -2px 0 rgba(0, 0, 0, .06), 0 14px 28px -8px color-mix(in srgb, var(--primary) 55%, transparent), 0 4px 10px color-mix(in srgb, var(--shadow) 70%, transparent); }
+.hand-page .btn::before { content: ""; position: absolute; inset: 0; translate: -120%; background: linear-gradient(100deg, transparent 35%, rgba(255, 255, 255, .55) 50%, transparent 65%); transition: translate .7s ease; }
+.hand-page .btn:hover::before { translate: 120%; }
+
+
+/* ==========================================================
+   HAND PREFERENCE PAGE (body.hand-page)
+   ========================================================== */
+body.hand-page { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 40px 20px; position: relative; overflow-x: hidden; line-height: 1.5; -webkit-font-smoothing: antialiased;
+    font-family: "Plus Jakarta Sans", Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text-primary);
+    background: radial-gradient(50% 40% at 50% 28%, color-mix(in srgb, var(--secondary-light) 90%, transparent), transparent 70%), var(--background3); }
+.hand-page *, .hand-page *::before, .hand-page *::after { box-sizing: border-box; }
+.hand-page .h-deco { position: fixed; border-radius: 50%; background: var(--primary-light); pointer-events: none; z-index: 0; }
+.hand-page .h-deco.a { width: 360px; height: 360px; top: -150px; left: -130px; }
+.hand-page .h-deco.b { width: 190px; height: 190px; top: 26%; right: -70px; }
+.hand-page .h-deco.c { width: 340px; height: 340px; bottom: -150px; left: -110px; }
+.hand-page .h-deco.d { width: 440px; height: 440px; bottom: -210px; right: -130px; opacity: .6; }
+.hand-page .h-lines { position: fixed; width: 150px; height: 44px; transform: rotate(-35deg); pointer-events: none; background: repeating-linear-gradient(to bottom, var(--primary) 0 2px, transparent 2px 14px); }
+.hand-page .h-lines.t { top: 36px; right: 30px; }
+.hand-page .h-lines.l { top: 44%; left: -30px; }
+.hand-page .hand { position: relative; z-index: 1; width: 100%; max-width: 720px; text-align: center; animation: reg-rise .8s cubic-bezier(.2, .7, .2, 1) both; }
+.hand-page .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.hand-page .steps { display: flex; justify-content: center; gap: 10px; margin: 0 0 14px; padding: 0; list-style: none; font-size: .8125rem; font-weight: 600; color: var(--text-tertiary); }
+.hand-page .steps li { display: flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border-radius: 99px; border: 1px solid var(--border); background: color-mix(in srgb, var(--background3) 80%, transparent); }
+.hand-page .steps i { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: .6875rem; background: var(--surface); }
+.hand-page .steps .done { color: var(--success); }
+.hand-page .steps .done i { background: var(--success); color: var(--text-white); }
+.hand-page .steps .now { color: var(--primary-dark); border-color: var(--shadow); }
+.hand-page .steps .now i { background: var(--primary); color: var(--text-white); }
+.hand-page .hand-logo { display: block; margin: 0 auto; width: min(230px, 52vw); height: auto; filter: drop-shadow(0 16px 20px color-mix(in srgb, var(--text-primary) 16%, transparent)); animation: reg-float 6s ease-in-out infinite; }
+.hand-page h1 { margin: 6px 0 8px; font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 800; line-height: 1.1; letter-spacing: -.035em; text-wrap: balance; }
+.hand-page .hand-sub { margin: 0 auto 30px; max-width: 380px; color: var(--text-secondary); }
+
+.hand-page .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 0 0 18px; padding: 0; border: 0; min-width: 0; }
+.hand-page .choice { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 24px 16px 18px; cursor: pointer; border-radius: 24px; border: 2px solid transparent;
+    background: linear-gradient(var(--card), var(--card)) padding-box, linear-gradient(160deg, var(--primary-light), var(--shadow)) border-box;
+    box-shadow: 0 14px 30px -14px color-mix(in srgb, var(--primary) 45%, transparent); transition: translate .25s, box-shadow .25s; }
+.hand-page .choice:hover { translate: 0 -4px; box-shadow: 0 22px 40px -16px color-mix(in srgb, var(--primary) 55%, transparent); }
+.hand-page .choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.hand-page .pic { width: 100%; max-width: 220px; }
+.hand-page .pic img { display: block; width: 100%; height: auto; object-fit: contain; user-select: none; }
+.hand-page .name { font-size: 1.125rem; font-weight: 700; }
+.hand-page .dot { position: absolute; top: 14px; right: 14px; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--primary); background: var(--background3); display: grid; place-items: center; transition: background .2s; }
+.hand-page .dot::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--text-white); scale: 0; transition: scale .25s cubic-bezier(.3, 1.6, .5, 1); }
+.hand-page .choice:has(input:checked) { box-shadow: 0 0 0 5px color-mix(in srgb, var(--focus) 28%, transparent), 0 24px 44px -16px color-mix(in srgb, var(--primary) 60%, transparent);
+    background: linear-gradient(var(--secondary-light), var(--card)) padding-box, linear-gradient(160deg, var(--secondary), var(--primary)) border-box; }
+.hand-page .choice:has(input:checked) .dot { background: var(--primary); }
+.hand-page .choice:has(input:checked) .dot::after { scale: 1; }
+.hand-page .choice:has(input:checked) .pic img { animation: hp-wiggle .5s; }
+.hand-page .choice:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
+@keyframes hp-wiggle { 25% { rotate: -6deg; } 60% { rotate: 5deg; } }
+.hand-page .choices.shake { animation: hp-shake .4s; }
+@keyframes hp-shake { 20%, 60% { translate: -6px 0; } 40%, 80% { translate: 6px 0; } }
+.hand-page .hand-err { display: none; margin: 0 0 12px; color: var(--danger); font-size: .875rem; font-weight: 600; }
+.hand-page .hand-err.show { display: block; }
+.hand-page .hand .btn { display: block; max-width: 440px; margin: 6px auto 0; }
+.hand-page .btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.hand-page .hand-foot { margin: 20px 0 0; color: var(--text-secondary); font-size: .9375rem; }
+
+@media (max-width: 560px) {
+    body.hand-page { padding: 24px 16px; }
+    .hand-page .choices { gap: 12px; } .hand-page .choice { padding: 20px 10px 14px; border-radius: 20px; }
+    .hand-page .name { font-size: 1rem; } .hand-page .dot { top: 10px; right: 10px; width: 22px; height: 22px; }
+    .hand-page .hand-logo { width: 170px; }
+}
+@media (prefers-reduced-motion: reduce) { .hand-page * { animation: none !important; transition: none !important; } }
